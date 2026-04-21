@@ -79,10 +79,14 @@ class LocalFilesystemAdapter extends FilesystemAdapter
 
         $url = call_user_func($this->urlGeneratorResolver);
 
+        $serveDisk = $this->config['serve_disk'] ?? $this->disk;
+        $prefix = $this->config['prefix'] ?? '';
+        $servePath = $prefix ? rtrim($prefix, '/').'/'.$path : $path;
+
         return $url->to($url->temporarySignedRoute(
-            'storage.'.$this->disk,
+            'storage.'.$serveDisk,
             $expiration,
-            ['path' => $path],
+            ['path' => $servePath],
             absolute: false
         ));
     }
@@ -111,11 +115,15 @@ class LocalFilesystemAdapter extends FilesystemAdapter
 
         $url = call_user_func($this->urlGeneratorResolver);
 
+        $serveDisk = $this->config['serve_disk'] ?? $this->disk;
+        $prefix = $this->config['prefix'] ?? '';
+        $servePath = $prefix ? rtrim($prefix, '/').'/'.$path : $path;
+
         return [
             'url' => $url->to($url->temporarySignedRoute(
-                'storage.'.$this->disk.'.upload',
+                'storage.'.$serveDisk.'.upload',
                 $expiration,
-                ['path' => $path, 'upload' => true],
+                ['path' => $servePath, 'upload' => true],
                 absolute: false
             )),
             'headers' => [],

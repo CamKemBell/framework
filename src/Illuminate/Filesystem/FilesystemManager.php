@@ -324,6 +324,10 @@ class FilesystemManager implements FactoryContract
                 if (isset($config['throw'])) {
                     $parent['throw'] = $config['throw'];
                 }
+
+                if (is_string($config['disk'])) {
+                    $parent['serve_disk'] = $config['disk'];
+                }
             }
         ));
     }
